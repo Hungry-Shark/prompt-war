@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SlotWise — AI-Powered Smart Booking</title>
+    <meta name="description" content="SlotWise uses AI agents to book appointments at salons, clinics, restaurants and more — all through WhatsApp. No apps needed.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <!-- ═══════════════════════════════════════════════════════ -->
+    <!-- NAVIGATION -->
+    <!-- ═══════════════════════════════════════════════════════ -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="/" class="nav-logo">
+                <span class="logo-icon">⚡</span>
+                <span class="logo-text">SlotWise</span>
+            </a>
+            <div class="nav-links">
+                <a href="#how-it-works" class="nav-link">How It Works</a>
+                <a href="#services" class="nav-link">Services</a>
+                <a href="#google-services" class="nav-link">Technology</a>
+                <button class="btn btn-primary nav-cta" onclick="openAuthModal()">
+                    Get Started
+                </button>
+            </div>
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ═══════════════════════════════════════════════════════ -->
+    <!-- HERO SECTION -->
+    <!-- ═══════════════════════════════════════════════════════ -->
+    <section class="hero" id="hero">
+        <div class="hero-bg-gradient"></div>
+        <div class="hero-particles" id="particles"></div>
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span class="badge-dot"></span>
+                Powered by Google Gemini AI
+            </div>
+            <h1 class="hero-title">
+                Book Anything.<br>
+                <span class="gradient-text">Just Text Us.</span>
+            </h1>
+            <p class="hero-subtitle">
+                SlotWise uses AI agents to find, negotiate, and confirm appointments 
+                at salons, clinics, restaurants and more —  all through 
+                <strong>WhatsApp</strong>. No apps. No calls. No waiting.
+            </p>
+            <div class="hero-actions">
+                <button class="btn btn-primary btn-lg" onclick="openAuthModal()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+                        <path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.5.5 0 00.613.613l4.458-1.495A11.952 11.952 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.387 0-4.642-.838-6.428-2.369l-.15-.127-3.108 1.041 1.042-3.108-.127-.15A9.935 9.935 0 012 12C2 6.486 6.486 2 12 2s10 4.486 10 10-4.486 10-10 10z"/>
+                    </svg>
+                    Start on WhatsApp
+                </button>
+                <a href="#how-it-works" class="btn btn-outline btn-lg">
+                    See How It Works
+                </a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-number" data-target="500">0</span>+
+                    <span class="stat-label">Bookings Made</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat">
+                    <span class="stat-number" data-target="50">0</span>+
+                    <span class="stat-label">Providers</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat">
+                    <span class="stat-number" data-target="30">0</span>s
+                    <span class="stat-label">Avg. Booking Time</span>
+                </div>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="phone-mockup">
+                <div class="phone-notch"></div>
+                <div class="phone-screen">
+                    <div class="wa-header">
+                        <div class="wa-back">←</div>
+                        <div class="wa-avatar">⚡</div>
+                        <div class="wa-info">
+                            <div class="wa-name">SlotWise</div>
+                            <div class="wa-status">online</div>
+                        </div>
+                    </div>
+                    <div class="wa-chat" id="demo-chat">
+                        <div class="wa-msg wa-msg-received">
+                            <p>👋 Hey! I'm SlotWise. What would you like to book today?</p>
+                            <span class="wa-time">10:30 AM</span>
+                        </div>
+                    </div>
+                    <div class="wa-input">
+                        <span class="wa-emoji">😊</span>
+                        <input type="text" placeholder="Type a message..." readonly>
+                        <span class="wa-send">▶</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════ -->
+    <!-- HOW IT WORKS -->
+    <!-- ═══════════════════════════════════════════════════════ -->
+    <section class="how-it-works" id="how-it-works">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-tag">Simple & Powerful</span>
+                <h2 class="section-title">How SlotWise Works</h2>
+                <p class="section-subtitle">From message to confirmed booking in under 30 seconds</p>
+            </div>
+            <div class="steps-grid">
+                <div class="step-card" data-step="1">
+                    <div class="step-icon">💬</div>
+                    <div class="step-number">01</div>
+                    <h3>Text Your Need</h3>
+                    <p>Send a message like "I need a haircut near MG Road tomorrow at 3pm, budget ₹500"</p>
+                </div>
+                <div class="step-connector">
+                    <svg width="40" height="20" viewBox="0 0 40 20"><path d="M0 10h35l-8-8M27 18l8-8" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+                </div>
+                <div class="step-card" data-step="2">
+                    <div class="step-icon">🤖</div>
+                    <div class="step-number">02</div>
+                    <h3>AI Understands</h3>
+                    <p>Our Gemini-powered agent extracts your intent — service, time, location, budget</p>
+                </div>
+                <div class="step-connector">
+                    <svg width="40" height="20" viewBox="0 0 40 20"><path d="M0 10h35l-8-8M27 18l8-8" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+                </div>
+                <div class="step-card" data-step="3">
+                    <div class="step-icon">🔍</div>
+                    <div class="step-number">03</div>
+                    <h3>Finds & Negotiates</h3>
+                    <p>Searches nearby providers via Google Maps, negotiates the best slot and price for you</p>
+                </div>
+                <div class="step-connector">
+                    <svg width="40" height="20" viewBox="0 0 40 20"><path d="M0 10h35l-8-8M27 18l8-8" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+                </div>
+                <div class="step-card" data-step="4">
+                    <div class="step-icon">✅</div>
+                    <div class="step-number">04</div>
+                    <h3>Booking Confirmed</h3>
+                    <p>Receive instant confirmation with details and a Google Calendar invite link</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════ -->
+    <!-- SERVICES -->
+    <!-- ═══════════════════════════════════════════════════════ -->
+    <section class="services" id="services">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-tag">What You Can Book</span>
+                <h2 class="section-title">Works Everywhere</h2>
+                <p class="section-subtitle">From haircuts to health checkups — one AI handles it all</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">💈</div>
+                    <h3>Salons & Barbers</h3>
+                    <p>Haircuts, styling, coloring, beard trims and more</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🦷</div>
+                    <h3>Dental Clinics</h3>
+                    <p>Checkups, cleaning, whitening, emergency appointments</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🍽️</div>
+                    <h3>Restaurants</h3>
+                    <p>Table reservations, private dining, party bookings</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">💆</div>
+                    <h3>Spa & Wellness</h3>
+                    <p>Massage, aromatherapy, facials, body treatments</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🏋️</div>
+                    <h3>Fitness & Training</h3>
+                    <p>Personal training, yoga classes, gym trial sessions</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🏥</div>
+                    <h3>Health Clinics</h3>
+                    <p>Doctor appointments, lab tests, health checkups</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════ -->
+    <!-- GOOGLE SERVICES (for judges) -->
+    <!-- ═══════════════════════════════════════════════════════ -->
+    <section class="google-services" id="google-services">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-tag">Built on Google Cloud</span>
+                <h2 class="section-title">Powered by Google</h2>
+                <p class="section-subtitle">7 Google services working together for seamless intelligence</p>
+            </div>
+            <div class="google-grid">
+                <div class="google-card">
+                    <div class="google-logo">✦</div>
+                    <h4>Gemini 1.5 Flash</h4>
+                    <p>Core AI brain for intent extraction and negotiation</p>
+                </div>
+                <div class="google-card">
+                    <div class="google-logo">🔥</div>
+                    <h4>Cloud Firestore</h4>
+                    <p>Real-time database for users, bookings, and providers</p>
+                </div>
+                <div class="google-card">
+                    <div class="google-logo">🔐</div>
+                    <h4>Firebase Auth</h4>
+                    <p>Phone OTP authentication via WhatsApp</p>
+                </div>
+                <div class="google-card">
+                    <div class="google-logo">📍</div>
+                    <h4>Maps Places API</h4>
+                    <p>Provider discovery and location-based search</p>
+                </div>
+                <div class="google-card">
+                    <div class="google-logo">📅</div>
+                    <h4>Google Calendar</h4>
+                    <p>One-click calendar invite links for confirmations</p>
+                </div>
+                <div class="google-card">
+                    <div class="google-logo">☁️</div>
+                    <h4>Cloud Run</h4>
+                    <p>Serverless deployment with auto-scaling</p>
+                </div>
+                <div class="google-card">
+                    <div class="google-logo">🤖</div>
+                    <h4>Agent SDK</h4>
+                    <p>ReAct pattern orchestration for multi-agent flow</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════ -->
+    <!-- CTA SECTION -->
+    <!-- ═══════════════════════════════════════════════════════ -->
+    <section class="cta-section">
+        <div class="section-container">
+            <div class="cta-card">
+                <h2>Ready to Book Smarter?</h2>
+                <p>Sign up with your WhatsApp number and get 10 free booking credits</p>
+                <button class="btn btn-primary btn-lg" onclick="openAuthModal()">
+                    Get Started — It's Free
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════ -->
+    <!-- FOOTER -->
+    <!-- ═══════════════════════════════════════════════════════ -->
+    <footer class="footer">
+        <div class="section-container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <span class="logo-icon">⚡</span>
+                    <span class="logo-text">SlotWise</span>
+                    <p>AI-powered smart resource allocation engine</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#how-it-works">How It Works</a>
+                    <a href="#services">Services</a>
+                    <a href="#google-services">Technology</a>
+                    <a href="/api/health/">API Status</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>Built for Google Cloud Hackathon 2024 · Powered by Gemini AI</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ═══════════════════════════════════════════════════════ -->
+    <!-- AUTH MODAL — Phone OTP via Firebase + WhatsApp -->
+    <!-- ═══════════════════════════════════════════════════════ -->
+    <div class="modal-overlay" id="authModal">
+        <div class="modal-card">
+            <button class="modal-close" onclick="closeAuthModal()">✕</button>
+            
+            <!-- Step 1: Phone Number -->
+            <div class="auth-step" id="step-phone">
+                <div class="modal-icon">📱</div>
+                <h3>Login with WhatsApp</h3>
+                <p>Enter your WhatsApp number to get started</p>
+                <div class="phone-input-group">
+                    <span class="country-code">+91</span>
+                    <input type="tel" id="phoneInput" placeholder="9876543210" 
+                           maxlength="10" pattern="[0-9]{10}"
+                           oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+                </div>
+                <button class="btn btn-primary btn-full" id="sendOtpBtn" onclick="sendOTP()">
+                    Send OTP on WhatsApp
+                </button>
+                <p class="auth-note">We'll send a verification code to your WhatsApp</p>
+            </div>
+
+            <!-- Step 2: OTP Verification -->
+            <div class="auth-step hidden" id="step-otp">
+                <div class="modal-icon">🔐</div>
+                <h3>Verify OTP</h3>
+                <p>Enter the 6-digit code sent to your WhatsApp</p>
+                <div class="otp-inputs" id="otpInputs">
+                    <input type="text" maxlength="1" class="otp-digit" data-index="0" 
+                           oninput="handleOTPInput(this)" onkeydown="handleOTPKeydown(event, this)">
+                    <input type="text" maxlength="1" class="otp-digit" data-index="1"
+                           oninput="handleOTPInput(this)" onkeydown="handleOTPKeydown(event, this)">
+                    <input type="text" maxlength="1" class="otp-digit" data-index="2"
+                           oninput="handleOTPInput(this)" onkeydown="handleOTPKeydown(event, this)">
+                    <input type="text" maxlength="1" class="otp-digit" data-index="3"
+                           oninput="handleOTPInput(this)" onkeydown="handleOTPKeydown(event, this)">
+                    <input type="text" maxlength="1" class="otp-digit" data-index="4"
+                           oninput="handleOTPInput(this)" onkeydown="handleOTPKeydown(event, this)">
+                    <input type="text" maxlength="1" class="otp-digit" data-index="5"
+                           oninput="handleOTPInput(this)" onkeydown="handleOTPKeydown(event, this)">
+                </div>
+                <button class="btn btn-primary btn-full" id="verifyOtpBtn" onclick="verifyOTP()">
+                    Verify & Continue
+                </button>
+                <p class="auth-note">
+                    Didn't receive it? <a href="#" onclick="resendOTP()" id="resendLink">Resend OTP</a>
+                    <span id="resendTimer"></span>
+                </p>
+            </div>
+
+            <!-- Step 3: Success -->
+            <div class="auth-step hidden" id="step-success">
+                <div class="modal-icon success-icon">✅</div>
+                <h3>You're All Set!</h3>
+                <p id="welcomeMsg">Welcome to SlotWise! You have 10 free credits.</p>
+                <div class="success-info">
+                    <div class="info-row">
+                        <span>📱 WhatsApp Number</span>
+                        <strong id="confirmedPhone">+91 98765 43210</strong>
+                    </div>
+                    <div class="info-row">
+                        <span>🎫 Free Credits</span>
+                        <strong id="creditCount">10</strong>
+                    </div>
+                </div>
+                <p class="success-instruction">
+                    Now just send a WhatsApp message to our number to start booking!
+                </p>
+                <button class="btn btn-primary btn-full" onclick="openWhatsApp()">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+                    </svg>
+                    Open WhatsApp Chat
+                </button>
+            </div>
+
+            <!-- Loading State -->
+            <div class="auth-step hidden" id="step-loading">
+                <div class="spinner"></div>
+                <h3 id="loadingText">Sending OTP...</h3>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hidden reCAPTCHA container (required by Firebase Phone Auth) -->
+    <div id="recaptcha-container"></div>
+
+    <!-- ═══════════════════════════════════════════════════════ -->
+    <!-- SCRIPTS -->
+    <!-- ═══════════════════════════════════════════════════════ -->
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+
+    <script>
+        // ═════════════════════════════════════════════════════
+        // FIREBASE INITIALIZATION
+        // ═════════════════════════════════════════════════════
+        const firebaseConfig = {
+            apiKey: "{{ firebase_api_key }}",
+            authDomain: "{{ firebase_project_id }}.firebaseapp.com",
+            projectId: "{{ firebase_project_id }}",
+        };
+
+        firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
+        let confirmationResult = null;
+
+        // ═════════════════════════════════════════════════════
+        // AUTH MODAL
+        // ═════════════════════════════════════════════════════
+        function openAuthModal() {
+            document.getElementById('authModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+            setTimeout(() => document.getElementById('phoneInput').focus(), 300);
+        }
+
+        function closeAuthModal() {
+            document.getElementById('authModal').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // ═════════════════════════════════════════════════════
+        // PHONE AUTH — SEND OTP
+        // ═════════════════════════════════════════════════════
+        function sendOTP() {
+            const phone = document.getElementById('phoneInput').value.trim();
+            if (phone.length !== 10) {
+                shakeElement(document.getElementById('phoneInput'));
+                return;
+            }
+
+            const fullPhone = '+91' + phone;
+            showStep('step-loading');
+            document.getElementById('loadingText').textContent = 'Sending OTP...';
+
+            // Set up invisible reCAPTCHA
+            if (!window.recaptchaVerifier) {
+                window.recaptchaVerifier = new firebase.auth.RecaptchaVerifier('recaptcha-container', {
+                    size: 'invisible',
+                    callback: () => {}
+                });
+            }
+
+            auth.signInWithPhoneNumber(fullPhone, window.recaptchaVerifier)
+                .then((result) => {
+                    confirmationResult = result;
+                    showStep('step-otp');
+                    startResendTimer();
+                    document.querySelector('.otp-digit').focus();
+                })
+                .catch((error) => {
+                    console.error('OTP Error:', error);
+                    showStep('step-phone');
+                    alert('Failed to send OTP. Please check your number and try again.');
+                    // Reset reCAPTCHA
+                    window.recaptchaVerifier = null;
+                });
+        }
+
+        // ═════════════════════════════════════════════════════
+        // VERIFY OTP
+        // ═════════════════════════════════════════════════════
+        function verifyOTP() {
+            const digits = document.querySelectorAll('.otp-digit');
+            let otp = '';
+            digits.forEach(d => otp += d.value);
+
+            if (otp.length !== 6) {
+                shakeElement(document.getElementById('otpInputs'));
+                return;
+            }
+
+            showStep('step-loading');
+            document.getElementById('loadingText').textContent = 'Verifying...';
+
+            confirmationResult.confirm(otp)
+                .then((result) => {
+                    const user = result.user;
+                    // Get ID token and verify with backend
+                    return user.getIdToken().then((idToken) => {
+                        return fetch('/api/auth/verify-token/', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ id_token: idToken }),
+                        });
+                    });
+                })
+                .then(response => response.json())
+                .then(data => {
+                    const phone = document.getElementById('phoneInput').value;
+                    document.getElementById('confirmedPhone').textContent = '+91 ' + phone;
+                    document.getElementById('creditCount').textContent = data.user?.credits_remaining || 10;
+                    showStep('step-success');
+                })
+                .catch((error) => {
+                    console.error('Verify Error:', error);
+                    showStep('step-otp');
+                    alert('Invalid OTP. Please try again.');
+                });
+        }
+
+        // ═════════════════════════════════════════════════════
+        // OTP INPUT HANDLING
+        // ═════════════════════════════════════════════════════
+        function handleOTPInput(input) {
+            input.value = input.value.replace(/[^0-9]/g, '');
+            if (input.value.length === 1) {
+                const next = input.nextElementSibling;
+                if (next && next.classList.contains('otp-digit')) {
+                    next.focus();
+                }
+            }
+            // Auto-verify when all 6 digits entered
+            const digits = document.querySelectorAll('.otp-digit');
+            let otp = '';
+            digits.forEach(d => otp += d.value);
+            if (otp.length === 6) {
+                verifyOTP();
+            }
+        }
+
+        function handleOTPKeydown(event, input) {
+            if (event.key === 'Backspace' && input.value === '') {
+                const prev = input.previousElementSibling;
+                if (prev && prev.classList.contains('otp-digit')) {
+                    prev.focus();
+                    prev.value = '';
+                }
+            }
+        }
+
+        // ═════════════════════════════════════════════════════
+        // RESEND OTP TIMER
+        // ═════════════════════════════════════════════════════
+        let resendInterval;
+        function startResendTimer() {
+            let seconds = 30;
+            const timerEl = document.getElementById('resendTimer');
+            const linkEl = document.getElementById('resendLink');
+            linkEl.style.display = 'none';
+            timerEl.textContent = ` (${seconds}s)`;
+
+            resendInterval = setInterval(() => {
+                seconds--;
+                timerEl.textContent = ` (${seconds}s)`;
+                if (seconds <= 0) {
+                    clearInterval(resendInterval);
+                    timerEl.textContent = '';
+                    linkEl.style.display = 'inline';
+                }
+            }, 1000);
+        }
+
+        function resendOTP() {
+            window.recaptchaVerifier = null;
+            showStep('step-phone');
+            sendOTP();
+        }
+
+        // ═════════════════════════════════════════════════════
+        // UI HELPERS
+        // ═════════════════════════════════════════════════════
+        function showStep(stepId) {
+            document.querySelectorAll('.auth-step').forEach(s => s.classList.add('hidden'));
+            document.getElementById(stepId).classList.remove('hidden');
+        }
+
+        function shakeElement(el) {
+            el.classList.add('shake');
+            setTimeout(() => el.classList.remove('shake'), 600);
+        }
+
+        function openWhatsApp() {
+            const phone = '919876543210'; // Replace with actual SlotWise number
+            const text = encodeURIComponent("Hey! I just signed up for SlotWise. Help me book something!");
+            window.open(`https://wa.me/${phone}?text=${text}`, '_blank');
+        }
+
+        function toggleMobileMenu() {
+            document.querySelector('.nav-links').classList.toggle('active');
+            document.querySelector('.mobile-menu-btn').classList.toggle('active');
+        }
+
+        // ═════════════════════════════════════════════════════
+        // ANIMATIONS
+        // ═════════════════════════════════════════════════════
+
+        // Scroll-triggered navbar styling
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            nav.classList.toggle('scrolled', window.scrollY > 50);
+        });
+
+        // Counter animation for hero stats
+        function animateCounters() {
+            document.querySelectorAll('.stat-number').forEach(counter => {
+                const target = parseInt(counter.dataset.target);
+                const duration = 2000;
+                const step = target / (duration / 16);
+                let current = 0;
+
+                const timer = setInterval(() => {
+                    current += step;
+                    if (current >= target) {
+                        counter.textContent = target;
+                        clearInterval(timer);
+                    } else {
+                        counter.textContent = Math.floor(current);
+                    }
+                }, 16);
+            });
+        }
+
+        // Intersection Observer for scroll animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-in');
+                    if (entry.target.classList.contains('hero-stats')) {
+                        animateCounters();
+                    }
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.step-card, .service-card, .google-card, .hero-stats').forEach(el => {
+            observer.observe(el);
+        });
+
+        // WhatsApp demo chat animation
+        const demoMessages = [
+            { type: 'sent', text: 'I need a haircut tomorrow around 5pm near MG Road, budget under ₹500', delay: 2000 },
+            { type: 'received', text: '🔍 Searching for salons near MG Road...', delay: 3500 },
+            { type: 'received', text: '✅ Booking Confirmed!\n\n💈 Haircut at Style Studio Premium\n🕐 5:00 PM, Tomorrow\n💰 ₹450\n\n📅 Add to Calendar ↗', delay: 5500 },
+        ];
+
+        let msgIndex = 0;
+        function showNextMessage() {
+            if (msgIndex >= demoMessages.length) {
+                // Reset after a pause
+                setTimeout(() => {
+                    const chat = document.getElementById('demo-chat');
+                    // Keep the first message, remove others
+                    while (chat.children.length > 1) {
+                        chat.removeChild(chat.lastChild);
+                    }
+                    msgIndex = 0;
+                    showNextMessage();
+                }, 4000);
+                return;
+            }
+
+            const msg = demoMessages[msgIndex];
+            setTimeout(() => {
+                const chat = document.getElementById('demo-chat');
+                const div = document.createElement('div');
+                div.className = `wa-msg wa-msg-${msg.type} wa-msg-animate`;
+                div.innerHTML = `<p>${msg.text.replace(/\n/g, '<br>')}</p><span class="wa-time">${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>`;
+                chat.appendChild(div);
+                chat.scrollTop = chat.scrollHeight;
+                msgIndex++;
+                showNextMessage();
+            }, msg.delay);
+        }
+        showNextMessage();
+
+        // Particles background
+        function createParticles() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 30; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 8 + 's';
+                particle.style.animationDuration = (Math.random() * 6 + 4) + 's';
+                container.appendChild(particle);
+            }
+        }
+        createParticles();
+    </script>
+</body>
+</html>
